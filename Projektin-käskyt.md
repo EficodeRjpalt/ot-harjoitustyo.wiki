@@ -20,3 +20,8 @@ Poetry shellissä:
 ***
 
 # Invoke #
+
+## Käyttö ##
+`poetry run invoke <käsky>`
+
+`poetry run invoke --list` <-- käytössä olevat komennot
