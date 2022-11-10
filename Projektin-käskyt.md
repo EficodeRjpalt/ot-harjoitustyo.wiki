@@ -25,3 +25,28 @@ Poetry shellissä:
 `poetry run invoke <käsky>`
 
 `poetry run invoke --list` <-- käytössä olevat komennot
+
+Jos tehtävän määrittelevän funktion nimi on [snake_case](https://en.wikipedia.org/wiki/Snake_case)-formaatissa, on komentoriviltä suoritettavan tehtävän nimi [kebab-case](https://en.wikipedia.org/wiki/Letter_case#Kebab_case)-formaatissa:
+```
+from invoke import task
+
+@task
+def lorem_ipsum(ctx):
+    print("Lorem ipsum")
+```
+
+Suoritetaan komentoriviltä muodossa: `poetry run invoke lorem-ipsum`
+
+### Toisistaan riippuvat tehtävät ###
+Jos tehtävät ovat toisistaan riippuvaisia, riippuvuus ilmaistaan dekoraattorissa:
+```
+from invoke import task
+
+@task
+def coverage(ctx):
+    ctx.run("coverage run --branch -m pytest", pty=True)
+
+@task(coverage)
+def coverage_report(ctx):
+    ctx.run("coverage html", pty=True)
+```
